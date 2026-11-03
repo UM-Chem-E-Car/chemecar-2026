@@ -17,15 +17,15 @@ public:
         initValue = *static_cast<const double*>(values);
     }
 
-    bool verifyReactionDone(const Light_Sensor::Data& data, const double& time){
-        double value = data.value;
+    bool verifyReactionDone(const Color_Sensor::Data& data, const double& time){
+        Color_Sensor::Data value = data;
 
         if (time < 50){
             return false;
         }
-        valueFilter.newAverage(value);
+        valueFilter.newAverage(value.r);
 
-        if (abs(data.value - initValue) > 50){
+        if (abs(data.r - initValue) > 50){
             STORED_REACTION_DATA.diff = time;
             return true;
         }

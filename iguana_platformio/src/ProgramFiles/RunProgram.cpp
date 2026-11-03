@@ -44,7 +44,7 @@ public:
     }
 
     void collect_initial_data() override {
-        rxnOver.setInitialValues(&sensor.getReadings().value);
+        rxnOver.setInitialValues(&sensor.getReadings().b);
     }
 
 
@@ -63,11 +63,17 @@ public:
 
         const double printarr[] = {
             millis() - run_data.valve_open_time, 
-            data.value,
-            // value, 
-            // avg_value, 
-            // delta_value, 
-            // avg_delta_value, 
+            data.v,
+            data.b,
+            data.c,
+            data.g,
+            data.gy,
+            data.y,
+            data.o,
+            data.r,
+            data.cl,
+            data.nir,
+
             CONFIG::LOGGING::PRINT_END_CHAR};
         logger.log_csv(printarr);
 

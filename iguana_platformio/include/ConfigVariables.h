@@ -30,14 +30,14 @@ namespace CONFIG {
     namespace SENSOR {
         constexpr int ATIME = 25;
         constexpr int ASTEP = 99;
-        constexpr double VALUE_GAIN = 10000;
+        constexpr double VALUE_GAIN = 10000.0/2600.0;
 
     };
     
     namespace ALGOS {
-        using SensorType = Light_Sensor;
+        using SensorType = Color_Sensor;
 
-        using SensorDataType = Light_Sensor::Data;
+        using SensorDataType = Color_Sensor::Data;
         using ReactionOverAlgorithm = RxnOver_Photoresistor;
         
         using ReactionSummaryDataType = ValueDiff;
@@ -55,13 +55,13 @@ namespace CONFIG {
             CSV
         };
         
-        constexpr LogMode LOGMODE = MAIN;
+        constexpr LogMode LOGMODE = CSV;
         constexpr int SERIAL_PORT = 9600;
 
         constexpr int CSV_DECIMALS = 5;
 
         constexpr double PRINT_END_CHAR = -293482;
-        constexpr const char* FIELDS = "Time, Value";//, Value, Average Value, Delta, Average Delta";
+        constexpr const char* FIELDS = "Time, v, b, c, g, gy, y, o, r, cl, nir";//, Value, Average Value, Delta, Average Delta";
     };
 
     namespace TESTING {
