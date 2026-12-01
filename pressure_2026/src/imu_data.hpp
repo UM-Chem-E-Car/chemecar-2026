@@ -1,3 +1,5 @@
+
+
 struct Data {
   double ax;
   double ay;
@@ -14,7 +16,15 @@ struct Data {
 
   String toString(){
     return String(ax) + ", " + String(ay) + ", " + String(az) + ", " + String(gx) + ", " + String(gy) + ", " + String(gz) + ", " + String(time); 
+  } 
+};
+
+class CalcHelper{
+  public:
+  static float magnitude(float x, float y, float z){
+    return sqrt( (x*x) + (y*y) + (z*z) );
   }
+
 };
 
 

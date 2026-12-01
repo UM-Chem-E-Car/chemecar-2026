@@ -43,7 +43,10 @@ void loop() {
 
     delay(DT);
 
-    Serial.println(data.toString());
+    //Serial.println(data.toString());
+    Serial.println(CalcHelper::magnitude(a.acceleration.x, a.acceleration.y, a.acceleration.z), 5);
+
+    //Serial.println(data.toString());
 }
 
 // void derivative()
